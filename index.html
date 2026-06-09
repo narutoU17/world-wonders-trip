@@ -8,1263 +8,800 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink:      #0a0c14;
-    --midnight: #10132a;
-    --navy:     #151933;
-    --card-bg:  #1a1e38;
-    --card-border: #2a2f52;
-    --gold:     #c9a84c;
-    --gold-light: #e8c97a;
-    --gold-pale: #f5e6be;
-    --cream:    #f7f2e8;
-    --muted:    #8a90b4;
-    --dim:      #565c80;
-    --white:    #ffffff;
-    --green:    #4caf8a;
-    --radius:   16px;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--ink);
-    color: var(--cream);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ─── HERO ─────────────────────────────────────── */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 24px 60px;
-    overflow: hidden;
-    background: radial-gradient(ellipse 120% 80% at 50% 0%, #1e2248 0%, var(--ink) 70%);
-  }
-
-  .hero-globe {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .hero-globe canvas { width: 100%; height: 100%; opacity: 0.18; }
-
-  .dots-bg {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, #3a3f6a 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity: 0.25;
-  }
-
-  .hero-badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    border: 1px solid rgba(201,168,76,0.35);
-    padding: 6px 18px;
-    border-radius: 100px;
-    margin-bottom: 32px;
-    position: relative;
-    z-index: 2;
-    backdrop-filter: blur(6px);
-    background: rgba(201,168,76,0.06);
-    animation: fadeUp 0.8s ease both;
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(52px, 9vw, 110px);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    color: var(--white);
-    position: relative;
-    z-index: 2;
-    animation: fadeUp 0.8s 0.1s ease both;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-
-  .hero-sub {
-    margin-top: 28px;
-    font-size: 16px;
-    font-weight: 300;
-    color: var(--muted);
-    max-width: 540px;
-    position: relative;
-    z-index: 2;
-    line-height: 1.8;
-    animation: fadeUp 0.8s 0.2s ease both;
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 0;
-    margin-top: 56px;
-    position: relative;
-    z-index: 2;
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-    background: rgba(26,30,56,0.6);
-    animation: fadeUp 0.8s 0.3s ease both;
-  }
-
-  .stat {
-    padding: 24px 40px;
-    text-align: center;
-    border-right: 1px solid var(--card-border);
-  }
-  .stat:last-child { border-right: none; }
-
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 36px;
-    font-weight: 500;
-    color: var(--gold-light);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--dim);
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
-
-  .scroll-cue {
-    position: absolute;
-    bottom: 36px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--dim);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    font-family: 'DM Mono', monospace;
-    text-transform: uppercase;
-    z-index: 2;
-    animation: fadeUp 1s 0.6s ease both;
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(1); }
-    50% { opacity: 1; transform: scaleY(1.2); }
-  }
-
-  /* ─── SECTION WRAPPER ────────────────────────────── */
-  .section {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 100px 24px;
-  }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 5vw, 60px);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 20px;
-  }
-
-  .section-title em { font-style: italic; color: var(--gold-light); }
-
-  .section-desc {
-    color: var(--muted);
-    max-width: 560px;
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
-  /* ─── TRIP CARDS ─────────────────────────────────── */
-  .trips-grid {
-    display: grid;
-    gap: 24px;
-    margin-top: 64px;
-  }
-
-  .trip-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-    cursor: default;
-  }
-
-  .trip-card:hover {
-    border-color: rgba(201,168,76,0.4);
-    transform: translateY(-4px);
-  }
-
-  .trip-card-header {
-    padding: 36px 40px 28px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 20px;
-    align-items: start;
-    border-bottom: 1px solid var(--card-border);
-  }
-
-  .trip-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 80px;
-    font-weight: 300;
-    color: rgba(201,168,76,0.12);
-    line-height: 0.8;
-    user-select: none;
-  }
-
-  .trip-meta { flex: 1; }
-
-  .trip-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .trip-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(24px, 3.5vw, 38px);
-    font-weight: 400;
-    color: var(--white);
-    line-height: 1.15;
-    margin-bottom: 8px;
-  }
-
-  .trip-subtitle {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
-  }
-
-  .trip-budget-pill {
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.3);
-    color: var(--gold-light);
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    padding: 8px 16px;
-    border-radius: 100px;
-    white-space: nowrap;
-    text-align: center;
-  }
-
-  .trip-budget-pill span {
-    display: block;
-    font-size: 9px;
-    color: var(--dim);
-    letter-spacing: 0.1em;
-    margin-bottom: 2px;
-  }
-
-  .trip-card-body {
-    padding: 32px 40px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-
-  @media (max-width: 700px) {
-    .trip-card-body { grid-template-columns: 1fr; gap: 24px; }
-    .trip-card-header { grid-template-columns: 1fr; }
-    .trip-num { display: none; }
-  }
-
-  .trip-landmarks h4, .trip-route h4, .trip-itinerary h4 {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--dim);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .landmark-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .landmark-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--cream);
-    font-weight: 300;
-  }
-
-  .landmark-list li::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    margin-top: 7px;
-    flex-shrink: 0;
-  }
-
-  .route-path {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    font-size: 13px;
-  }
-
-  .route-stop {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--cream);
-    font-weight: 400;
-    padding: 6px 0;
-  }
-
-  .route-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    flex-shrink: 0;
-  }
-
-  .route-stop.home .route-dot { background: var(--green); }
-
-  .route-connector {
-    width: 1px;
-    height: 16px;
-    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
-    margin-left: 3.5px;
-  }
-
-  .duration-tag {
-    margin-top: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-
-  .duration-tag svg { color: var(--gold); }
-
-  /* itinerary highlights */
-  .trip-itinerary {
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--card-border);
-    padding-top: 28px;
-  }
-
-  .itinerary-days {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
-    margin-top: 4px;
-  }
-
-  .day-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .day-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .day-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-
-  .day-desc {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.6;
-  }
-
-  /* ─── ROUTE TIMELINE ─────────────────────────────── */
-  .timeline-section {
-    background: var(--midnight);
-    border-top: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border);
-  }
-
-  .year-timeline {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    margin-top: 56px;
-    position: relative;
-  }
-
-  .year-timeline::before {
-    content: '';
-    position: absolute;
-    top: 24px;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent);
-    opacity: 0.3;
-  }
-
-  .year-item {
-    padding: 0 16px;
-    text-align: center;
-  }
-
-  .year-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--gold);
-    border: 3px solid var(--midnight);
-    box-shadow: 0 0 0 2px var(--gold);
-    margin: 0 auto 20px;
-  }
-
-  .year-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-
-  .year-trip-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 8px;
-    line-height: 1.2;
-  }
-
-  .year-cost {
-    font-size: 13px;
-    color: var(--green);
-    font-weight: 500;
-  }
-
-  .year-desc {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 300;
-    margin-top: 6px;
-    line-height: 1.6;
-  }
-
-  @media (max-width: 800px) {
-    .year-timeline {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-    .year-timeline::before { display: none; }
-  }
-  @media (max-width: 500px) {
-    .year-timeline { grid-template-columns: 1fr; }
-  }
-
-  /* ─── BUDGET TABLE ───────────────────────────────── */
-  .budget-section { background: var(--ink); }
-
-  .budget-table {
-    margin-top: 48px;
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .budget-row {
-    display: grid;
-    grid-template-columns: 2fr 1.5fr 2fr;
-    border-bottom: 1px solid var(--card-border);
-    transition: background 0.2s;
-  }
-
-  .budget-row:last-child { border-bottom: none; }
-  .budget-row:hover:not(.budget-row--head) { background: rgba(255,255,255,0.02); }
-
-  .budget-row--head {
-    background: rgba(201,168,76,0.07);
-  }
-
-  .budget-cell {
-    padding: 18px 24px;
-    font-size: 14px;
-    color: var(--cream);
-    font-weight: 300;
-    border-right: 1px solid var(--card-border);
-  }
-
-  .budget-cell:last-child { border-right: none; }
-
-  .budget-row--head .budget-cell {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    text-transform: uppercase;
-    font-weight: 400;
-  }
-
-  .budget-row--total {
-    background: rgba(201,168,76,0.06);
-  }
-
-  .budget-row--total .budget-cell {
-    font-weight: 600;
-    color: var(--gold-light);
-    font-size: 15px;
-  }
-
-  .amount {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--gold-light);
-  }
-
-  .tip-text {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 300;
-  }
-
-  /* trip 2 detailed cost */
-  .detail-budget {
-    margin-top: 48px;
-    border: 1px solid rgba(76,175,138,0.2);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: rgba(76,175,138,0.03);
-  }
-
-  .detail-budget-head {
-    padding: 20px 28px;
-    background: rgba(76,175,138,0.08);
-    border-bottom: 1px solid rgba(76,175,138,0.15);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--green);
-    text-transform: uppercase;
-  }
-
-  .detail-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    border-bottom: 1px solid rgba(76,175,138,0.08);
-    padding: 14px 28px;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .detail-row:last-child { border-bottom: none; }
-
-  .detail-row.total-row {
-    background: rgba(76,175,138,0.06);
-    padding: 20px 28px;
-  }
-
-  .detail-label {
-    font-size: 14px;
-    color: var(--cream);
-    font-weight: 300;
-  }
-
-  .detail-amount {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--gold-light);
-    text-align: right;
-  }
-
-  .total-row .detail-label {
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--white);
-  }
-
-  .total-row .detail-amount {
-    font-size: 16px;
-    color: var(--green);
-  }
-
-  /* ─── VISA SECTION ───────────────────────────────── */
-  .visa-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 48px;
-  }
-
-  @media (max-width: 600px) { .visa-cards { grid-template-columns: 1fr; } }
-
-  .visa-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius);
-    padding: 28px;
-  }
-
-  .visa-flag {
-    font-size: 32px;
-    margin-bottom: 14px;
-  }
-
-  .visa-country {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .visa-type {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .visa-detail {
-    font-size: 13px;
-    color: var(--muted);
-    font-weight: 300;
-    line-height: 1.7;
-  }
-
-  .visa-note {
-    margin-top: 12px;
-    background: rgba(76,175,138,0.1);
-    border: 1px solid rgba(76,175,138,0.2);
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 12px;
-    color: var(--green);
-    font-weight: 300;
-  }
-
-  /* ─── FOOTER ─────────────────────────────────────── */
-  footer {
-    background: var(--midnight);
-    border-top: 1px solid var(--card-border);
-    text-align: center;
-    padding: 48px 24px;
-  }
-
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px;
-    font-weight: 300;
-    color: var(--gold-light);
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-  }
-
-  .footer-text {
-    font-size: 13px;
-    color: var(--dim);
-    font-weight: 300;
-    max-width: 400px;
-    margin: 0 auto;
-    line-height: 1.8;
-  }
-
-  /* ─── UTILITIES ──────────────────────────────────── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .gold { color: var(--gold-light); }
-  .green-text { color: var(--green); }
-
-  .divider {
-    width: 60px;
-    height: 1px;
-    background: var(--gold);
-    opacity: 0.5;
-    margin: 32px 0;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 16px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    backdrop-filter: blur(16px);
-    background: rgba(10,12,20,0.7);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    transition: background 0.3s;
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--gold-light);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold-light); }
-
-  @media (max-width: 600px) {
-    nav { padding: 16px 20px; }
-    .nav-links { display: none; }
-    .hero-stats { flex-direction: column; }
-    .stat { border-right: none; border-bottom: 1px solid var(--card-border); }
-    .stat:last-child { border-bottom: none; }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0c14;--midnight:#10132a;--navy:#151933;--card:#1a1e38;--border:#2a2f52;
+  --gold:#c9a84c;--gold-l:#e8c97a;--gold-p:#f5e6be;--cream:#f0ead8;
+  --muted:#8a90b4;--dim:#565c80;--white:#fff;--green:#4caf8a;--red:#e87070;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(18px);background:rgba(10,12,20,.75);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--gold-l);text-decoration:none;letter-spacing:.04em}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold-l)}
+@media(max-width:620px){nav{padding:14px 20px}.nav-links{display:none}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 72px;overflow:hidden;background:radial-gradient(ellipse 130% 80% at 50% 0%,#1e2248 0%,var(--ink) 70%)}
+.dots-bg{position:absolute;inset:0;background-image:radial-gradient(circle,#3a3f6a 1px,transparent 1px);background-size:40px 40px;opacity:.22}
+.hero-badge{position:relative;z-index:2;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(201,168,76,.35);padding:6px 20px;border-radius:100px;margin-bottom:32px;backdrop-filter:blur(6px);background:rgba(201,168,76,.06);animation:fu .8s ease both}
+.hero-title{position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,108px);font-weight:300;line-height:.95;letter-spacing:-.02em;color:var(--white);animation:fu .8s .1s ease both}
+.hero-title em{font-style:italic;color:var(--gold-l)}
+.hero-sub{position:relative;z-index:2;margin-top:28px;font-size:16px;font-weight:300;color:var(--muted);max-width:560px;line-height:1.8;animation:fu .8s .2s ease both}
+
+/* 12 wonders strip */
+.wonders-strip{position:relative;z-index:2;margin-top:48px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;animation:fu .8s .3s ease both}
+.wonder-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:400;color:var(--cream);white-space:nowrap;transition:border-color .25s,background .25s}
+.wonder-chip:hover{border-color:rgba(201,168,76,.45);background:rgba(201,168,76,.07)}
+.wonder-chip .flag{font-size:15px}
+.wonder-chip .num{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:.08em}
+
+.hero-stats{position:relative;z-index:2;display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(12px);background:rgba(26,30,56,.6);margin-top:48px;animation:fu .8s .45s ease both}
+.stat{padding:22px 36px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;color:var(--gold-l);line-height:1}
+.stat-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--dim);text-transform:uppercase;margin-top:5px}
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim);font-size:10px;letter-spacing:.15em;font-family:'DM Mono',monospace;text-transform:uppercase;z-index:2;animation:fu 1s .7s ease both}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+@media(max-width:600px){.hero-stats{flex-direction:column}.stat{border-right:none;border-bottom:1px solid var(--border)}.stat:last-child{border-bottom:none}}
+
+/* ── SECTION SHELL ── */
+.wrap{max-width:1160px;margin:0 auto;padding:90px 24px}
+.sec-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);font-weight:300;line-height:1.1;color:var(--white);margin-bottom:18px}
+.sec-title em{font-style:italic;color:var(--gold-l)}
+.sec-desc{color:var(--muted);max-width:560px;line-height:1.8;font-weight:300}
+.divider{width:56px;height:1px;background:var(--gold);opacity:.45;margin:36px 0}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ── TRIP CARDS ── */
+.trips-grid{display:grid;gap:28px;margin-top:60px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .3s}
+.tcard:hover{border-color:rgba(201,168,76,.4);transform:translateY(-3px)}
+
+.tcard-head{padding:32px 36px 26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;border-bottom:1px solid var(--border)}
+.trip-yr{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.trip-name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,40px);font-weight:400;color:var(--white);line-height:1.15;margin-bottom:8px}
+.trip-sub{font-size:13px;color:var(--muted);font-weight:300}
+.big-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(201,168,76,.1);line-height:.85;user-select:none;text-align:right}
+.budget-pill{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold-l);font-family:'DM Mono',monospace;font-size:12px;padding:8px 16px;border-radius:100px;white-space:nowrap;text-align:center;margin-top:8px}
+.budget-pill span{display:block;font-size:9px;color:var(--dim);letter-spacing:.1em;margin-bottom:2px}
+
+.tcard-body{padding:30px 36px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+@media(max-width:680px){.tcard-body{grid-template-columns:1fr}.tcard-head{grid-template-columns:1fr}.big-num{display:none}}
+
+.col-head{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-bottom:14px}
+.lm-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.lm-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--cream);font-weight:300}
+.lm-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:8px;flex-shrink:0}
+.lm-list .loc{font-size:11px;color:var(--dim);display:block;margin-top:1px;font-family:'DM Mono',monospace;letter-spacing:.04em}
+
+.route-path{display:flex;flex-direction:column}
+.r-stop{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--cream);padding:5px 0}
+.r-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.r-stop.home .r-dot{background:var(--green)}
+.r-line{width:1px;height:14px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,.2));margin-left:3.5px}
+.dur-tag{margin-top:18px;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.6}
+
+/* itinerary inside card */
+.itinerary-block{grid-column:1/-1;border-top:1px solid var(--border);padding-top:28px}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.day-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px}
+.day-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.day-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:4px}
+.day-desc{font-size:12px;color:var(--muted);font-weight:300;line-height:1.6}
+
+/* ── ROADMAP ── */
+.roadmap-sec{background:var(--midnight);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.yr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;position:relative}
+.yr-grid::before{content:'';position:absolute;top:22px;left:12%;right:12%;height:1px;background:linear-gradient(to right,transparent,var(--gold),var(--gold),transparent);opacity:.28}
+.yr-item{padding:0 14px;text-align:center}
+.yr-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--midnight);box-shadow:0 0 0 2px var(--gold);margin:0 auto 18px}
+.yr-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--gold);margin-bottom:8px}
+.yr-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--white);margin-bottom:6px;line-height:1.2}
+.yr-cost{font-size:13px;color:var(--green);font-weight:500;margin-bottom:6px}
+.yr-desc{font-size:12px;color:var(--muted);font-weight:300;line-height:1.6}
+@media(max-width:780px){.yr-grid{grid-template-columns:1fr 1fr;gap:30px}.yr-grid::before{display:none}}
+@media(max-width:480px){.yr-grid{grid-template-columns:1fr}}
+
+/* ── BUDGET TABLE ── */
+.btable{margin-top:48px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.brow{display:grid;grid-template-columns:2fr 1.4fr 2fr;border-bottom:1px solid var(--border)}
+.brow:last-child{border-bottom:none}
+.brow:hover:not(.brow-h):not(.brow-t){background:rgba(255,255,255,.02)}
+.brow-h{background:rgba(201,168,76,.07)}
+.brow-t{background:rgba(201,168,76,.06)}
+.bcell{padding:17px 22px;font-size:14px;color:var(--cream);font-weight:300;border-right:1px solid var(--border)}
+.bcell:last-child{border-right:none}
+.brow-h .bcell{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;font-weight:400}
+.brow-t .bcell{font-weight:600;color:var(--gold-l);font-size:15px}
+.mono{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold-l)}
+.tip{font-size:12px;color:var(--muted);font-weight:300}
+@media(max-width:600px){.brow{grid-template-columns:1fr}.bcell{border-right:none;border-bottom:1px solid var(--border)}.bcell:last-child{border-bottom:none}}
+
+/* trip cost breakdown boxes */
+.trip-costs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:48px}
+@media(max-width:640px){.trip-costs{grid-template-columns:1fr}}
+.tcost{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.tcost-head{padding:18px 22px;background:rgba(201,168,76,.07);border-bottom:1px solid var(--border)}
+.tcost-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+.tcost-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);margin-top:4px}
+.tcost-price{font-family:'DM Mono',monospace;font-size:16px;color:var(--green);margin-top:4px}
+.tcost-body{padding:18px 22px;font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* ── TRIP 2 DEEP DIVE ── */
+.deep-sec{background:var(--midnight);border-top:1px solid var(--border)}
+.phase-block{margin-top:40px}
+.phase-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--white);margin-bottom:6px;border-left:3px solid var(--gold);padding-left:16px}
+.phase-sub{font-size:13px;color:var(--muted);font-weight:300;margin-left:19px;margin-bottom:20px}
+.step-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.step-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.step-title{font-size:14px;font-weight:600;color:var(--white);margin-bottom:10px}
+.step-detail{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+.step-detail strong{color:var(--cream);font-weight:500}
+.step-cost{margin-top:12px;font-family:'DM Mono',monospace;font-size:12px;color:var(--gold-l);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:8px;padding:6px 12px;display:inline-block}
+
+/* detail budget */
+.detail-bud{margin-top:40px;border:1px solid rgba(76,175,138,.2);border-radius:var(--r);overflow:hidden;background:rgba(76,175,138,.03)}
+.detail-bud-head{padding:18px 26px;background:rgba(76,175,138,.08);border-bottom:1px solid rgba(76,175,138,.15);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+.drow{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid rgba(76,175,138,.08);padding:13px 26px;align-items:center;gap:16px}
+.drow:last-child{border-bottom:none}
+.drow.dtotal{background:rgba(76,175,138,.07);padding:18px 26px}
+.dlbl{font-size:13px;color:var(--cream);font-weight:300}
+.damt{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold-l);text-align:right;white-space:nowrap}
+.dtotal .dlbl{font-weight:600;font-size:15px;color:var(--white)}
+.dtotal .damt{font-size:16px;color:var(--green)}
+
+/* visa */
+.visa-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+@media(max-width:580px){.visa-grid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px}
+.vflag{font-size:30px;margin-bottom:12px}
+.vcountry{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:6px}
+.vtype{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.vdetail{font-size:13px;color:var(--muted);font-weight:300;line-height:1.7}
+.vnote{margin-top:12px;background:rgba(76,175,138,.1);border:1px solid rgba(76,175,138,.2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--green);font-weight:300;line-height:1.6}
+
+/* flight route in T2 */
+.flight-table{margin-top:28px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.frow{display:grid;grid-template-columns:2.5fr 1fr 1.2fr;border-bottom:1px solid var(--border);align-items:center}
+.frow:last-child{border-bottom:none}
+.frow-h{background:rgba(201,168,76,.06)}
+.fcell{padding:14px 20px;font-size:13px;color:var(--cream);font-weight:300;border-right:1px solid var(--border)}
+.fcell:last-child{border-right:none}
+.frow-h .fcell{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;font-weight:400}
+@media(max-width:600px){.frow{grid-template-columns:1fr}.fcell{border-right:none;border-bottom:1px solid var(--border)}.fcell:last-child{border-bottom:none}}
+
+/* green highlight box */
+.highlight-box{margin-top:36px;background:rgba(76,175,138,.06);border:1px solid rgba(76,175,138,.18);border-radius:var(--r);padding:24px 28px}
+.highlight-box p{font-size:14px;color:var(--cream);line-height:1.8;font-weight:300}
+.highlight-box strong{color:var(--green);font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:var(--midnight);border-top:1px solid var(--border);text-align:center;padding:52px 24px}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold-l);letter-spacing:.05em;margin-bottom:12px}
+.f-text{font-size:13px;color:var(--dim);font-weight:300;max-width:480px;margin:0 auto;line-height:1.8}
+.f-note{margin-top:24px;font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── ANIMS ── */
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.tag-g{color:var(--green)}.tag-r{color:var(--red)}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav id="nav">
   <a href="#" class="nav-logo">12 Wonders</a>
   <ul class="nav-links">
-    <li><a href="#trips">The Trips</a></li>
+    <li><a href="#wonders">All 12</a></li>
+    <li><a href="#trips">4 Trips</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#budget">Budget</a></li>
-    <li><a href="#trip2-detail">Start Here</a></li>
+    <li><a href="#trip2">Start Here</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="dots-bg"></div>
-  <div class="hero-badge">A World Journey for Two · ₹20 Lakh</div>
+  <div class="hero-badge">A World Journey for Two · Total Budget ₹20 Lakh</div>
   <h1 class="hero-title"><em>Twelve</em> Wonders<br>Four Journeys</h1>
-  <p class="hero-sub">A carefully charted, budget-precise itinerary for two — visiting the world's most iconic landmarks across 4 regional loops over 4 years.</p>
+  <p class="hero-sub">A carefully charted, budget-precise itinerary for two — visiting the world's most iconic landmarks across 4 regional loops spread over 4 years.</p>
+
+  <!-- ALL 12 WONDERS -->
+  <div class="wonders-strip" id="wonders">
+    <div class="wonder-chip"><span class="flag">🇪🇬</span><span class="num">01</span> Great Pyramid of Giza</div>
+    <div class="wonder-chip"><span class="flag">🇬🇧</span><span class="num">02</span> Tower Bridge, London</div>
+    <div class="wonder-chip"><span class="flag">🇫🇷</span><span class="num">03</span> Eiffel Tower, Paris</div>
+    <div class="wonder-chip"><span class="flag">🇮🇹</span><span class="num">04</span> Roman Colosseum, Rome</div>
+    <div class="wonder-chip"><span class="flag">🇮🇳</span><span class="num">05</span> Taj Mahal, Agra</div>
+    <div class="wonder-chip"><span class="flag">🇨🇳</span><span class="num">06</span> Great Wall of China</div>
+    <div class="wonder-chip"><span class="flag">🇯🇴</span><span class="num">07</span> Petra, Jordan</div>
+    <div class="wonder-chip"><span class="flag">🇺🇸</span><span class="num">08</span> Statue of Liberty, New York</div>
+    <div class="wonder-chip"><span class="flag">🇲🇽</span><span class="num">09</span> Chichén Itzá, Mexico</div>
+    <div class="wonder-chip"><span class="flag">🇧🇷</span><span class="num">10</span> Christ the Redeemer, Rio</div>
+    <div class="wonder-chip"><span class="flag">🇵🇪</span><span class="num">11</span> Machu Picchu, Peru</div>
+    <div class="wonder-chip"><span class="flag">🇨🇱</span><span class="num">12</span> Moai Statues, Easter Island</div>
+  </div>
+
   <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">12</div>
-      <div class="stat-label">Landmarks</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">4</div>
-      <div class="stat-label">Regional Trips</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">4</div>
-      <div class="stat-label">Years</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">₹20L</div>
-      <div class="stat-label">Total Budget</div>
-    </div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Landmarks</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Regional Trips</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Years</div></div>
+    <div class="stat"><div class="stat-num">₹20L</div><div class="stat-lbl">Total Budget</div></div>
   </div>
-  <div class="scroll-cue">
-    <div class="scroll-line"></div>
-    Scroll
-  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div>Scroll</div>
 </section>
 
-<!-- TRIPS SECTION -->
+<!-- ====== THE 4 TRIPS ====== -->
 <section id="trips">
-  <div class="section">
-    <p class="section-label">The Four Expeditions</p>
-    <h2 class="section-title">Every loop is a<br><em>complete adventure</em></h2>
-    <p class="section-desc">Designed to be senior-friendly, budget-optimised, and deeply memorable. Each trip stands alone — or together, they complete something extraordinary.</p>
+<div class="wrap">
+  <p class="sec-lbl">The Four Expeditions</p>
+  <h2 class="sec-title">Every loop is a<br><em>complete adventure</em></h2>
+  <p class="sec-desc">Designed to be senior-friendly, budget-optimised, and deeply memorable. Each trip stands alone — or together, they complete something extraordinary.</p>
 
-    <div class="trips-grid">
+  <div class="trips-grid">
 
-      <!-- TRIP 1 -->
-      <div class="trip-card reveal">
-        <div class="trip-card-header">
-          <div>
-            <div class="trip-year">Year 2 · Best Duration: 14–16 Days</div>
-            <div class="trip-name">The Afro-Euro Loop</div>
-            <div class="trip-subtitle">Egypt · Italy · France · United Kingdom</div>
-          </div>
-          <div>
-            <div class="trip-num">01</div>
-            <div class="trip-budget-pill">
-              <span>Estimated Cost</span>
-              ₹4.8L – ₹6.5L
-            </div>
-          </div>
+    <!-- TRIP 1 -->
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <div>
+          <div class="trip-yr">Trip 1 · Year 2 · Best Duration: 14–16 Days</div>
+          <div class="trip-name">The Afro-Euro Loop</div>
+          <div class="trip-sub">Egypt · Italy · France · United Kingdom · 4 Landmarks</div>
         </div>
-        <div class="trip-card-body">
-          <div class="trip-landmarks">
-            <h4>Landmarks</h4>
-            <ul class="landmark-list">
-              <li>The Great Pyramid of Giza, Egypt</li>
-              <li>The Roman Colosseum, Rome, Italy</li>
-              <li>The Eiffel Tower, Paris, France</li>
-              <li>Tower Bridge, London, UK</li>
-            </ul>
-          </div>
-          <div class="trip-route">
-            <h4>Route</h4>
-            <div class="route-path">
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Cairo, Egypt</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Rome, Italy</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Paris, France</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> London, UK</div>
-              <div class="route-connector"></div>
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-            </div>
-            <div class="duration-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Excellent senior infrastructure · Short intra-Europe flights
-            </div>
-          </div>
+        <div style="text-align:right">
+          <div class="big-num">01</div>
+          <div class="budget-pill"><span>Estimated Cost · 2 Adults</span>₹4,80,000 – ₹6,50,000</div>
         </div>
       </div>
-
-      <!-- TRIP 2 -->
-      <div class="trip-card reveal">
-        <div class="trip-card-header">
-          <div>
-            <div class="trip-year">Year 1 · Best Duration: 10–12 Days · <span style="color:var(--green)">Start Here</span></div>
-            <div class="trip-name">The Asian Foundations</div>
-            <div class="trip-subtitle">India · Jordan · China</div>
-          </div>
-          <div>
-            <div class="trip-num">02</div>
-            <div class="trip-budget-pill">
-              <span>Estimated Cost</span>
-              ₹2.5L – ₹3.5L
-            </div>
-          </div>
+      <div class="tcard-body">
+        <div>
+          <p class="col-head">Landmarks Included</p>
+          <ul class="lm-list">
+            <li><div><strong>The Great Pyramid of Giza</strong><span class="loc">Cairo, Egypt</span></div></li>
+            <li><div><strong>Tower Bridge</strong><span class="loc">London, United Kingdom</span></div></li>
+            <li><div><strong>The Eiffel Tower</strong><span class="loc">Paris, France</span></div></li>
+            <li><div><strong>The Roman Colosseum</strong><span class="loc">Rome, Italy</span></div></li>
+          </ul>
         </div>
-        <div class="trip-card-body">
-          <div class="trip-landmarks">
-            <h4>Landmarks</h4>
-            <ul class="landmark-list">
-              <li>Taj Mahal, Agra, India</li>
-              <li>Petra, Ma'an, Jordan</li>
-              <li>The Great Wall of China, Beijing</li>
-            </ul>
+        <div>
+          <p class="col-head">The Route</p>
+          <div class="route-path">
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Cairo, Egypt</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Rome, Italy</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Paris, France</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> London, UK</div>
+            <div class="r-line"></div>
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
           </div>
-          <div class="trip-route">
-            <h4>Route</h4>
-            <div class="route-path">
-              <div class="route-stop home"><div class="route-dot"></div> Ahmedabad / Delhi</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Agra (Taj Mahal)</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Amman, Jordan</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Beijing, China</div>
-              <div class="route-connector"></div>
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-            </div>
-            <div class="duration-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Most affordable loop · Build travel confidence first
-            </div>
-          </div>
-          <div class="trip-itinerary">
-            <h4>Itinerary Highlights</h4>
-            <div class="itinerary-days">
-              <div class="day-card">
-                <div class="day-label">Day 1</div>
-                <div class="day-title">Sunrise at the Taj</div>
-                <div class="day-desc">Gatimaan Express from Delhi at 8:10 AM. Marble turns soft pink at dawn. Evening sunset from Mehtab Bagh.</div>
-              </div>
-              <div class="day-card">
-                <div class="day-label">Days 2–3</div>
-                <div class="day-title">Dead Sea, Jordan</div>
-                <div class="day-desc">Fly to Amman, rent a car, float effortlessly in the hypersaline water. Couples mud bath included.</div>
-              </div>
-              <div class="day-card">
-                <div class="day-label">Day 4</div>
-                <div class="day-title">The Rose-Red City</div>
-                <div class="day-desc">Walk through the Siq canyon hand-in-hand. Al-Khazneh Treasury emerges from the sandstone walls.</div>
-              </div>
-              <div class="day-card">
-                <div class="day-label">Day 6</div>
-                <div class="day-title">Wadi Rum Glamping</div>
-                <div class="day-desc">Luxury Martian Dome tent. Sunset 4x4 jeep safari. Stargaze by campfire in the desert silence.</div>
-              </div>
-              <div class="day-card">
-                <div class="day-label">Day 9</div>
-                <div class="day-title">Mutianyu Great Wall</div>
-                <div class="day-desc">Cable car up. Walk ancient battlements. Toboggan ride back down. Far fewer crowds than Badaling.</div>
-              </div>
-              <div class="day-card">
-                <div class="day-label">Day 10</div>
-                <div class="day-title">Forbidden City</div>
-                <div class="day-desc">Imperial palace complex, then a romantic pedal-boat on Kunming Lake at the Summer Palace.</div>
-              </div>
-            </div>
-          </div>
+          <div class="dur-tag" style="margin-top:16px">✦ Excellent senior infrastructure and shorter flights from India.<br>✦ Flights between Egypt, Italy, France and the UK are very short and inexpensive once you are in Europe.</div>
         </div>
       </div>
-
-      <!-- TRIP 3 -->
-      <div class="trip-card reveal">
-        <div class="trip-card-header">
-          <div>
-            <div class="trip-year">Year 3 · Best Duration: 16–18 Days</div>
-            <div class="trip-name">North & Central Americas</div>
-            <div class="trip-subtitle">USA · Mexico · Brazil</div>
-          </div>
-          <div>
-            <div class="trip-num">03</div>
-            <div class="trip-budget-pill">
-              <span>Estimated Cost</span>
-              ₹6.0L – ₹8.2L
-            </div>
-          </div>
-        </div>
-        <div class="trip-card-body">
-          <div class="trip-landmarks">
-            <h4>Landmarks</h4>
-            <ul class="landmark-list">
-              <li>Statue of Liberty, New York, USA</li>
-              <li>Chichén Itzá, Yucatán, Mexico</li>
-              <li>Christ the Redeemer, Rio de Janeiro, Brazil</li>
-            </ul>
-          </div>
-          <div class="trip-route">
-            <h4>Route</h4>
-            <div class="route-path">
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> New York, USA</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Cancún, Mexico</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Rio de Janeiro, Brazil</div>
-              <div class="route-connector"></div>
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-            </div>
-            <div class="duration-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Larger budget chunk for transatlantic flights
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TRIP 4 -->
-      <div class="trip-card reveal">
-        <div class="trip-card-header">
-          <div>
-            <div class="trip-year">Year 4 · Best Duration: 14–16 Days · <span style="color:#e87070">Most Remote</span></div>
-            <div class="trip-name">The Deep Andean<br>& Pacific Expedition</div>
-            <div class="trip-subtitle">Peru · Easter Island, Chile</div>
-          </div>
-          <div>
-            <div class="trip-num">04</div>
-            <div class="trip-budget-pill">
-              <span>Estimated Cost</span>
-              ₹6.5L – ₹9.0L
-            </div>
-          </div>
-        </div>
-        <div class="trip-card-body">
-          <div class="trip-landmarks">
-            <h4>Landmarks</h4>
-            <ul class="landmark-list">
-              <li>Machu Picchu, Cusco, Peru</li>
-              <li>Moai Stone Statues, Easter Island, Chile</li>
-            </ul>
-          </div>
-          <div class="trip-route">
-            <h4>Route</h4>
-            <div class="route-path">
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Lima, Peru</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Santiago, Chile</div>
-              <div class="route-connector"></div>
-              <div class="route-stop"><div class="route-dot"></div> Easter Island</div>
-              <div class="route-connector"></div>
-              <div class="route-stop home"><div class="route-dot"></div> India</div>
-            </div>
-            <div class="duration-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              High altitude rest days in Peru · Save this for last
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </div>
+
+    <!-- TRIP 2 -->
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <div>
+          <div class="trip-yr">Trip 2 · <span class="tag-g">Year 1 — Start Here</span> · Best Duration: 10–12 Days Total</div>
+          <div class="trip-name">The Asian Foundations</div>
+          <div class="trip-sub">India · Jordan · China · 3 Landmarks · Most Affordable</div>
+        </div>
+        <div style="text-align:right">
+          <div class="big-num">02</div>
+          <div class="budget-pill"><span>Estimated Cost · 2 Adults</span>₹2,50,000 – ₹3,50,000</div>
+        </div>
+      </div>
+      <div class="tcard-body">
+        <div>
+          <p class="col-head">Landmarks Included</p>
+          <ul class="lm-list">
+            <li><div><strong>Taj Mahal</strong><span class="loc">Agra, India</span></div></li>
+            <li><div><strong>The Great Wall of China</strong><span class="loc">Beijing, China</span></div></li>
+            <li><div><strong>Petra</strong><span class="loc">Ma'an, Jordan</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <p class="col-head">The Route</p>
+          <div class="route-path">
+            <div class="r-stop home"><div class="r-dot"></div> India (Ahmedabad / Delhi)</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Agra — Taj Mahal (train trip)</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Amman, Jordan</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Beijing, China</div>
+            <div class="r-line"></div>
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+          </div>
+          <div class="dur-tag" style="margin-top:16px">✦ The closest, most cost-effective, and most physically manageable trip.<br>✦ Book a Multi-City Ticket on a single carrier (Qatar Airways or Emirates) to keep costs low.<br>✦ The Taj Mahal is treated as a quick weekend road/train trip from Delhi before your international flights.</div>
+        </div>
+
+        <!-- Day by day itinerary -->
+        <div class="itinerary-block">
+          <p class="col-head">Day-by-Day Romantic Itinerary</p>
+          <div class="day-grid">
+            <div class="day-card">
+              <div class="day-lbl">Leg 1 · India · Day 1</div>
+              <div class="day-title">🕌 The Sunrise Taj</div>
+              <div class="day-desc">Take the early morning Gatimaan Express from Delhi to Agra. Explore the Taj Mahal right at sunrise when the marble turns a soft pink and crowds are thin. In the evening, watch the sunset over the monument across the Yamuna river from Mehtab Bagh. Stay in a boutique hotel and return to Delhi the next day.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 2 · Jordan · Days 2–3</div>
+              <div class="day-title">🌊 Fly to Amman & Float in the Dead Sea</div>
+              <div class="day-desc">Catch your flight to Amman. Rent a car right at the airport and drive down to a Dead Sea resort. Spend the afternoon floating effortlessly in the hypersaline water together and enjoying a couples' mud bath.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 2 · Jordan · Day 4</div>
+              <div class="day-title">🏛 The Rose-Red City of Petra</div>
+              <div class="day-desc">Drive to Wadi Musa. Walk hand-in-hand through the Siq — a breathtaking 1.2 km narrow canyon that suddenly opens up to reveal the iconic Treasury (Al-Khazneh).</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 2 · Jordan · Day 5</div>
+              <div class="day-title">⛰ Petra Monastery Hike</div>
+              <div class="day-desc">Take the 800-step cliff hike up to Ad Deir (The Monastery). It is much larger than the Treasury, offers incredible sunset views over the valley, and is far less crowded.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 2 · Jordan · Day 6</div>
+              <div class="day-title">🏕 Wadi Rum Glamping</div>
+              <div class="day-desc">Drive to the Wadi Rum desert. Book a luxury "Martian Dome" tent. Spend the afternoon on a sunset 4x4 jeep safari across the red sand dunes and stargaze by a campfire.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 3 · China · Days 7–8</div>
+              <div class="day-title">🐉 Flight to Beijing</div>
+              <div class="day-desc">Drive back to Amman airport, return the car, and board your flight to Beijing. Check into a boutique courtyard hotel (Siheyuan) in Beijing's historic Hutong neighborhoods. Spend the evening eating authentic Peking Duck.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 3 · China · Day 9</div>
+              <div class="day-title">🧱 The Great Wall — Mutianyu</div>
+              <div class="day-desc">Skip the steep, overcrowded Badaling section. Head to Mutianyu, framed by beautiful forests. Take the scenic cable car up to the watchtowers, walk along the ancient stone battlements, and take the thrilling toboggan ride back down!</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 3 · China · Day 10</div>
+              <div class="day-title">🏯 Forbidden City & Summer Palace</div>
+              <div class="day-desc">Explore the grand imperial complex of the Forbidden City. In the afternoon, rent a small pedal-boat on Kunming Lake inside the Summer Palace grounds for a relaxing, romantic view.</div>
+            </div>
+            <div class="day-card">
+              <div class="day-lbl">Leg 3 · China · Days 11–12</div>
+              <div class="day-title">🛍 Modern Beijing & Return</div>
+              <div class="day-desc">Do some contemporary shopping at Sanlitun, grab souvenirs, and catch your direct or connecting flight back home to India.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRIP 3 -->
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <div>
+          <div class="trip-yr">Trip 3 · Year 3 · Best Duration: 16–18 Days</div>
+          <div class="trip-name">North &amp; Central Americas</div>
+          <div class="trip-sub">USA · Mexico · Brazil · 3 Landmarks · Spectacular Trans-Atlantic</div>
+        </div>
+        <div style="text-align:right">
+          <div class="big-num">03</div>
+          <div class="budget-pill"><span>Estimated Cost · 2 Adults</span>₹6,00,000 – ₹8,20,000</div>
+        </div>
+      </div>
+      <div class="tcard-body">
+        <div>
+          <p class="col-head">Landmarks Included</p>
+          <ul class="lm-list">
+            <li><div><strong>The Statue of Liberty</strong><span class="loc">New York, USA</span></div></li>
+            <li><div><strong>Chichén Itzá</strong><span class="loc">Yucatán, Mexico</span></div></li>
+            <li><div><strong>Christ the Redeemer</strong><span class="loc">Rio de Janeiro, Brazil</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <p class="col-head">The Route</p>
+          <div class="route-path">
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> New York, USA</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Cancún, Mexico</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Rio de Janeiro, Brazil</div>
+            <div class="r-line"></div>
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+          </div>
+          <div class="dur-tag" style="margin-top:16px">✦ A spectacular trans-Atlantic trip connecting your requested US icon with the ancient Latin wonders.<br>✦ A larger chunk of the budget goes to transatlantic flights — save this for Year 3 when your travel savings are well-paced.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRIP 4 -->
+    <div class="tcard reveal">
+      <div class="tcard-head">
+        <div>
+          <div class="trip-yr">Trip 4 · <span class="tag-r">Year 4 — Save for Last</span> · Best Duration: 14–16 Days</div>
+          <div class="trip-name">The Deep Andean &amp; Pacific Expedition</div>
+          <div class="trip-sub">Peru · Easter Island, Chile · 2 Landmarks · Most Remote</div>
+        </div>
+        <div style="text-align:right">
+          <div class="big-num">04</div>
+          <div class="budget-pill"><span>Estimated Cost · 2 Adults</span>₹6,50,000 – ₹9,00,000</div>
+        </div>
+      </div>
+      <div class="tcard-body">
+        <div>
+          <p class="col-head">Landmarks Included</p>
+          <ul class="lm-list">
+            <li><div><strong>Machu Picchu</strong><span class="loc">Cusco, Peru</span></div></li>
+            <li><div><strong>Moai Stone Statues</strong><span class="loc">Easter Island, Chile</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <p class="col-head">The Route</p>
+          <div class="route-path">
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Lima, Peru</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Santiago, Chile</div>
+            <div class="r-line"></div>
+            <div class="r-stop"><div class="r-dot"></div> Easter Island</div>
+            <div class="r-line"></div>
+            <div class="r-stop home"><div class="r-dot"></div> India</div>
+          </div>
+          <div class="dur-tag" style="margin-top:16px">✦ The most remote and physically challenging trip due to the altitudes of Peru and extreme isolation of Easter Island.<br>✦ Incorporates necessary high-altitude rest days in Peru.<br>✦ Easter Island is a premium remote destination — save this for last when your overall travel savings are stable.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /trips-grid -->
+</div>
 </section>
 
-<!-- YEAR ROADMAP -->
-<section class="timeline-section" id="roadmap">
-  <div class="section">
-    <p class="section-label">Execution Strategy</p>
-    <h2 class="section-title">Spread over <em>4 years</em>,<br>one dream at a time</h2>
-    <p class="section-desc">Stretching your ₹20 Lakh total across 3–4 years makes every trip financially comfortable without draining your savings at once.</p>
+<!-- ====== ROADMAP ====== -->
+<section class="roadmap-sec" id="roadmap">
+<div class="wrap">
+  <p class="sec-lbl">Execution Strategy · Ideal Order</p>
+  <h2 class="sec-title">Spread over <em>4 years</em>,<br>one dream at a time</h2>
+  <p class="sec-desc">Spreading the ₹20 Lakh budget over 3 to 4 years makes it much easier to manage. Here is the best order to tackle them:</p>
 
-    <div class="year-timeline">
-      <div class="year-item reveal">
-        <div class="year-dot"></div>
-        <div class="year-tag">Year 1</div>
-        <div class="year-trip-name">Asian Foundations</div>
-        <div class="year-cost">₹2.5L – ₹3.5L</div>
-        <div class="year-desc">Taj Mahal · Petra · Great Wall. Most affordable loop. Build confidence without draining funds early.</div>
-      </div>
-      <div class="year-item reveal">
-        <div class="year-dot"></div>
-        <div class="year-tag">Year 2</div>
-        <div class="year-trip-name">Afro-Euro Loop</div>
-        <div class="year-cost">₹4.8L – ₹6.5L</div>
-        <div class="year-desc">Pyramids · Colosseum · Eiffel Tower · Tower Bridge. Short, cheap intra-Europe connections.</div>
-      </div>
-      <div class="year-item reveal">
-        <div class="year-dot"></div>
-        <div class="year-tag">Year 3</div>
-        <div class="year-trip-name">The Americas</div>
-        <div class="year-cost">₹6.0L – ₹8.2L</div>
-        <div class="year-desc">New York · Mexico · Rio. Larger transatlantic flights — by now your savings are well-paced.</div>
-      </div>
-      <div class="year-item reveal">
-        <div class="year-dot"></div>
-        <div class="year-tag">Year 4</div>
-        <div class="year-trip-name">Andean & Pacific</div>
-        <div class="year-cost">₹6.5L – ₹9.0L</div>
-        <div class="year-desc">Machu Picchu · Easter Island. Premium remote destination. Save when travel savings are stable.</div>
-      </div>
+  <div class="yr-grid">
+    <div class="yr-item reveal">
+      <div class="yr-dot"></div>
+      <div class="yr-tag">Year 1</div>
+      <div class="yr-name">Asian Foundations</div>
+      <div class="yr-cost">₹2.5L – ₹3.5L</div>
+      <div class="yr-desc">Taj Mahal · Petra · Great Wall of China.<br><br>Why first: It is the most affordable loop. It lets you build travel confidence and experience without draining your funds early.</div>
+    </div>
+    <div class="yr-item reveal">
+      <div class="yr-dot"></div>
+      <div class="yr-tag">Year 2</div>
+      <div class="yr-name">Afro-Euro Loop</div>
+      <div class="yr-cost">₹4.8L – ₹6.5L</div>
+      <div class="yr-desc">Great Pyramid of Giza · Roman Colosseum · Eiffel Tower · Tower Bridge.<br><br>Why second: Flights between Egypt, Italy, France and the UK are very short and inexpensive once you are in Europe.</div>
+    </div>
+    <div class="yr-item reveal">
+      <div class="yr-dot"></div>
+      <div class="yr-tag">Year 3</div>
+      <div class="yr-name">North & Central Americas</div>
+      <div class="yr-cost">₹6.0L – ₹8.2L</div>
+      <div class="yr-desc">Statue of Liberty · Chichén Itzá · Christ the Redeemer.<br><br>Why third: A larger chunk of the budget goes to transatlantic flights.</div>
+    </div>
+    <div class="yr-item reveal">
+      <div class="yr-dot"></div>
+      <div class="yr-tag">Year 4</div>
+      <div class="yr-name">Andean & Pacific</div>
+      <div class="yr-cost">₹6.5L – ₹9.0L</div>
+      <div class="yr-desc">Machu Picchu · Moai Statues (Easter Island).<br><br>Why last: Easter Island is a premium, remote destination. Save this for last when your overall travel savings are stable.</div>
     </div>
   </div>
+</div>
 </section>
 
-<!-- OVERALL BUDGET -->
-<section id="budget" class="budget-section">
-  <div class="section">
-    <p class="section-label">Financial Blueprint · All 4 Trips Combined</p>
-    <h2 class="section-title">Total investment<br>across <em>every loop</em></h2>
-    <p class="section-desc">For two adults. Costs can be spread across years — making the grand total of ₹20 Lakh entirely achievable.</p>
+<!-- ====== OVERALL BUDGET ====== -->
+<section id="budget">
+<div class="wrap">
+  <p class="sec-lbl">Financial Blueprint · All 4 Trips Combined · For 2 Adults</p>
+  <h2 class="sec-title">Total investment across<br><em>every loop</em></h2>
+  <p class="sec-desc">With a total budget of ₹20 Lakh, the two of you can absolutely make this dream happen. Costs spread across years make every trip financially comfortable.</p>
 
-    <div class="budget-table reveal">
-      <div class="budget-row budget-row--head">
-        <div class="budget-cell">Expense Category</div>
-        <div class="budget-cell">Estimated Cost (2 Adults)</div>
-        <div class="budget-cell">Strategy</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">✈ International Flights</div>
-        <div class="budget-cell amount">₹5,50,000 – ₹8,50,000</div>
-        <div class="budget-cell tip-text">Use flight aggregators, air miles, or last-minute deals</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">🏨 Hotels & Lodging</div>
-        <div class="budget-cell amount">₹2,25,000 – ₹4,00,000</div>
-        <div class="budget-cell tip-text">One double room. Boutique hotels add romance at no extra cost</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">🚇 Local Transport</div>
-        <div class="budget-cell amount">₹1,00,000 – ₹1,75,000</div>
-        <div class="budget-cell tip-text">Eurostar, metros, local Uber/taxis</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">🎟 Entry Tickets & Guides</div>
-        <div class="budget-cell amount">₹50,000 – ₹80,000</div>
-        <div class="budget-cell tip-text">Book individual tickets online; no private guides required</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">📋 Visas & Insurance</div>
-        <div class="budget-cell amount">₹65,000 – ₹1,00,000</div>
-        <div class="budget-cell tip-text">Straightforward paperwork for just two individuals</div>
-      </div>
-      <div class="budget-row">
-        <div class="budget-cell">🍜 Food & Miscellaneous</div>
-        <div class="budget-cell amount">₹1,25,000 – ₹2,25,000</div>
-        <div class="budget-cell tip-text">Local cafes, street food, and small luxuries</div>
-      </div>
-      <div class="budget-row budget-row--total">
-        <div class="budget-cell">Grand Total</div>
-        <div class="budget-cell amount">₹11.15L – ₹18.30L</div>
-        <div class="budget-cell tip-text">Well within ₹20 Lakh — yes, this dream is achievable.</div>
-      </div>
+  <div class="btable reveal">
+    <div class="brow brow-h">
+      <div class="bcell"># &nbsp; Expense Category</div>
+      <div class="bcell">Estimated Cost (For 2 Adults)</div>
+      <div class="bcell">Couple's Travel Strategy</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">1 &nbsp; International Flights</div>
+      <div class="bcell mono">₹5,50,000 – ₹8,50,000</div>
+      <div class="bcell tip">Easy to book deals, use air miles, or grab last-minute seats.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">2 &nbsp; Hotels & Lodging</div>
+      <div class="bcell mono">₹2,25,000 – ₹4,00,000</div>
+      <div class="bcell tip">You only need one double room. You can stay in romantic boutique hotels.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">3 &nbsp; Local Transport</div>
+      <div class="bcell mono">₹1,00,000 – ₹1,75,000</div>
+      <div class="bcell tip">Use fast trains (like Eurostar), metros, and local Uber/taxis.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">4 &nbsp; Entry Tickets & Guides</div>
+      <div class="bcell mono">₹50,000 – ₹80,000</div>
+      <div class="bcell tip">Easy to book individual tickets online; no private guides required.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">5 &nbsp; Visas & Insurance</div>
+      <div class="bcell mono">₹65,000 – ₹1,00,000</div>
+      <div class="bcell tip">Fast, straightforward paperwork for just two individuals.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">6 &nbsp; Food & Miscellaneous</div>
+      <div class="bcell mono">₹1,25,000 – ₹2,25,000</div>
+      <div class="bcell tip">You can walk into popular cafes or try local street food easily.</div>
+    </div>
+    <div class="brow brow-t">
+      <div class="bcell">7 &nbsp; Total Estimated Budget</div>
+      <div class="bcell mono" style="color:var(--green)">₹11,15,000 – ₹18,30,000</div>
+      <div class="bcell tip" style="color:var(--green);font-weight:500">Total investment across all 4 regional loops over a few years.</div>
     </div>
   </div>
+
+  <!-- Per-trip cost breakdown -->
+  <div class="divider"></div>
+  <p class="sec-lbl" style="margin-bottom:10px">The 4-Trip Cost Breakdown for a Couple</p>
+  <p class="sec-desc" style="margin-bottom:0">Instead of paying a massive sum all at once, you can stretch these 4 regional holidays over a few years, making it incredibly affordable:</p>
+
+  <div class="trip-costs reveal">
+    <div class="tcost">
+      <div class="tcost-head">
+        <div class="tcost-num">Trip 1 · Year 2</div>
+        <div class="tcost-name">Afro-Euro Loop</div>
+        <div class="tcost-price">₹4,80,000 – ₹6,50,000</div>
+      </div>
+      <div class="tcost-body">Pyramids · Roman Colosseum · Eiffel Tower · Tower Bridge, London</div>
+    </div>
+    <div class="tcost">
+      <div class="tcost-head">
+        <div class="tcost-num">Trip 2 · Year 1 · Start Here</div>
+        <div class="tcost-name">Asian Foundations</div>
+        <div class="tcost-price">₹2,50,000 – ₹3,50,000</div>
+      </div>
+      <div class="tcost-body">Taj Mahal · Petra, Jordan · Great Wall of China</div>
+    </div>
+    <div class="tcost">
+      <div class="tcost-head">
+        <div class="tcost-num">Trip 3 · Year 3</div>
+        <div class="tcost-name">North & Central Americas</div>
+        <div class="tcost-price">₹6,00,000 – ₹8,20,000</div>
+      </div>
+      <div class="tcost-body">Statue of Liberty · Chichén Itzá, Mexico · Christ the Redeemer, Brazil</div>
+    </div>
+    <div class="tcost">
+      <div class="tcost-head">
+        <div class="tcost-num">Trip 4 · Year 4 · Save for Last</div>
+        <div class="tcost-name">Deep Andean & Pacific</div>
+        <div class="tcost-price">₹6,50,000 – ₹9,00,000</div>
+      </div>
+      <div class="tcost-body">Machu Picchu, Peru · Moai Stone Statues, Easter Island</div>
+    </div>
+  </div>
+
+  <div class="highlight-box reveal">
+    <p><strong>Yes, with a total budget of ₹20 Lakh, the two of you can absolutely make this dream happen.</strong> Spreading the ₹20 Lakh budget over 3 to 4 years makes it much easier to manage. The grand total across all four trips falls comfortably between ₹11.15 Lakh and ₹18.30 Lakh — well within your target.</p>
+  </div>
+</div>
 </section>
 
-<!-- TRIP 2 DETAILED BREAKDOWN -->
-<section id="trip2-detail" style="background:var(--midnight); border-top: 1px solid var(--card-border);">
-  <div class="section">
-    <p class="section-label">Where to Begin · Trip 2 In Detail</p>
-    <h2 class="section-title">The <em>Asian Foundations</em><br>— full cost breakdown</h2>
-    <p class="section-desc">The most affordable loop, recommended for Year 1. Optimised for a September–October departure for perfect weather across all three nations.</p>
+<!-- ====== TRIP 2 DEEP DIVE ====== -->
+<section class="deep-sec" id="trip2">
+<div class="wrap">
+  <p class="sec-lbl">Start Here · Trip 2 In Complete Detail</p>
+  <h2 class="sec-title">The <em>Asian Foundations</em><br>— Full Step-by-Step Plan</h2>
+  <p class="sec-desc">The most affordable loop, recommended for Year 1. Optimised for a September or October departure to guarantee perfect weather windows across all three nations.</p>
 
-    <div class="detail-budget reveal">
-      <div class="detail-budget-head">Exact Financial Blueprint for 2 Adults</div>
-      <div class="detail-row">
-        <div class="detail-label">✈ AMD→DEL flight + Gatimaan Express (return) + Agra hotel</div>
-        <div class="detail-amount">₹20,660</div>
+  <!-- Phase 1 -->
+  <div class="phase-block reveal">
+    <div class="phase-title">Phase 1: Ahmedabad to New Delhi &amp; The Taj Mahal</div>
+    <div class="phase-sub">To avoid heavy flight delays and exhaustion, you will fly from Ahmedabad to Delhi, take a high-speed tourist train to Agra to see the Taj Mahal, and return to Delhi to catch your international flight.</div>
+    <div class="step-cards">
+      <div class="step-card">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">✈ Fly Ahmedabad (AMD) → New Delhi (DEL)</div>
+        <div class="step-detail">Book a morning flight out of <strong>Sardar Vallabhbhai Patel International Airport (AMD)</strong> to <strong>Indira Gandhi International Airport (DEL)</strong>.<br><br>Flight Time: ~1 hour 40 minutes. Airline: IndiGo or Air India.</div>
+        <div class="step-cost">₹9,600 for 2 Adults (~₹4,800 per person)</div>
       </div>
-      <div class="detail-row">
-        <div class="detail-label">✈ International Multi-City Flights (DEL→AMM→PEK→DEL)</div>
-        <div class="detail-amount">₹1,70,000</div>
+      <div class="step-card">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">🚄 The High-Speed Train to Agra</div>
+        <div class="step-detail">Take a metro or taxi from Delhi Airport to <strong>Hazrat Nizamuddin Railway Station (NZM)</strong>. Board the <strong>Gatimaan Express (Train 12050)</strong> — India's fastest tourist train, fully air-conditioned with breakfast served onboard.<br><br>Departs Delhi (NZM) at <strong>08:10 AM</strong> · Arrives Agra Cantt (AGC) at <strong>09:50 AM</strong>.</div>
+        <div class="step-cost">₹2,280 for 2 Adults (AC Chair Car)</div>
       </div>
-      <div class="detail-row">
-        <div class="detail-label">📋 Jordan eVisa + Jordan Pass (Petra entry waived) + China Visa</div>
-        <div class="detail-amount">₹41,600</div>
+      <div class="step-card">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">🕌 Exploring the Taj Mahal</div>
+        <div class="step-detail">Take an official prepaid auto or cab from Agra Cantt station directly to the <strong>Taj Mahal's East Gate</strong>. Pre-book your entry tickets online on the <strong>ASI PayUMoney Portal</strong> to skip the massive physical ticket lines.<br><br><strong>Note:</strong> The Taj Mahal is strictly closed every Friday.<br>Entry includes optional ticket to step inside the main mausoleum chamber.</div>
+        <div class="step-cost">₹500 entry + ₹2,500 guide & lunch</div>
       </div>
-      <div class="detail-row">
-        <div class="detail-label">🏨 Hotels + Wadi Rum glamping + Beijing courtyard hotel + Jordan car rental</div>
-        <div class="detail-amount">₹74,000</div>
-      </div>
-      <div class="detail-row">
-        <div class="detail-label">🍜 Sightseeing, entry tickets, food & local transport</div>
-        <div class="detail-amount">₹24,500</div>
-      </div>
-      <div class="detail-row total-row">
-        <div class="detail-label">Total Estimate for 2 Adults</div>
-        <div class="detail-amount">₹3,30,760</div>
-      </div>
-    </div>
-
-    <div class="divider" style="margin-top:64px;"></div>
-    <p class="section-label">Visa & Entry Logistics · 2026</p>
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,36px);font-weight:300;color:var(--white);margin-bottom:12px;">Be prepared <em>well before</em> departure</h3>
-
-    <div class="visa-cards reveal">
-      <div class="visa-card">
-        <div class="visa-flag">🇯🇴</div>
-        <div class="visa-country">Jordan</div>
-        <div class="visa-type">eVisa · Online Pre-Approval</div>
-        <div class="visa-detail">Indian passport holders apply via the Hashemite Kingdom of Jordan Ministry of Interior portal. Passport must have at least 6 months validity. eVisa fee for two: approx ₹14,000.</div>
-        <div class="visa-note">💡 Buy the Jordan Pass online before landing — it completely waives your Petra entrance fees. ~₹16,600 for two (70 JOD / ~$99 USD per pass).</div>
-      </div>
-      <div class="visa-card">
-        <div class="visa-flag">🇨🇳</div>
-        <div class="visa-country">China</div>
-        <div class="visa-type">L Tourist Sticker Visa · In-Person</div>
-        <div class="visa-detail">Apply at the Chinese Visa Application Service Center (Delhi, Mumbai, or Kolkata). Submit application form, physical passport, flight proofs, and hotel bookings. Visa fee for two: approx ₹11,000.</div>
-        <div class="visa-note">✅ 2026 Update: Biometric fingerprint requirements have been waived for short-term tourist visas — faster processing!</div>
+      <div class="step-card">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">🚄 Return to New Delhi</div>
+        <div class="step-detail">Board the evening <strong>Gatimaan Express (Train 12049)</strong> back to Delhi.<br>Departs Agra Cantt at <strong>05:50 PM</strong> · Arrives Delhi at <strong>07:30 PM</strong>.<br><br>Stay at a comfortable 3-star hotel near AeroCity to rest before your international journey.</div>
+        <div class="step-cost">₹2,280 train + ₹3,500 hotel (1 night)</div>
       </div>
     </div>
   </div>
+
+  <!-- Phase 2 -->
+  <div class="phase-block reveal" style="margin-top:48px">
+    <div class="phase-title">Phase 2: International Departure from New Delhi</div>
+    <div class="phase-sub">You will depart from Terminal 3 (T3) of Indira Gandhi International Airport (DEL) in New Delhi to begin your global loop. Book a Multi-City Ticket on a single network — Etihad Airways or Gulf Air offer the most budget-friendly, unified transit connections for this specific route.</div>
+
+    <div class="flight-table reveal">
+      <div class="frow frow-h">
+        <div class="fcell">Route</div>
+        <div class="fcell">Flight Details</div>
+        <div class="fcell">Cost · 2 Adults</div>
+      </div>
+      <div class="frow">
+        <div class="fcell"><strong>New Delhi (DEL) → Amman, Jordan (AMM)</strong></div>
+        <div class="fcell">Connecting flight · short layover in Abu Dhabi or Bahrain · ~8–10 hrs total</div>
+        <div class="fcell mono">₹54,000 (~₹27,000 pp)</div>
+      </div>
+      <div class="frow">
+        <div class="fcell"><strong>Amman (AMM) → Beijing, China (PEK/PKX)</strong></div>
+        <div class="fcell">Trans-Asian route connecting straight into China</div>
+        <div class="fcell mono">₹68,000 (~₹34,000 pp)</div>
+      </div>
+      <div class="frow">
+        <div class="fcell"><strong>Beijing (PEK/PKX) → New Delhi (DEL) / Ahmedabad (AMD)</strong></div>
+        <div class="fcell">Return flight home to India</div>
+        <div class="fcell mono">₹48,000 (~₹24,000 pp)</div>
+      </div>
+    </div>
+
+    <div class="step-cards" style="margin-top:28px">
+      <div class="step-card">
+        <div class="step-num">Jordan · 4 Days</div>
+        <div class="step-title">🇯🇴 Jordan Logistics</div>
+        <div class="step-detail"><strong>Jordan Visa:</strong> Apply for the online pre-approval eVisa via the Hashemite Kingdom of Jordan Ministry of Interior Portal.<br><br><strong>Petra & Sightseeing:</strong> Buy the official Jordan Pass online via the Official Jordan Tourism Board before landing. It completely waives your local entrance fees to Petra.<br><br><strong>Jordan Pass cost for two:</strong> ₹16,600 (70 JOD / ~$99 USD per pass)<br><strong>Visa fee for two:</strong> ~₹14,000<br><strong>Car Rental & Hotels (4 nights):</strong> ₹35,000 for compact car + boutique desert/Dead Sea stays</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">China · 4 Days</div>
+        <div class="step-title">🇨🇳 China Logistics</div>
+        <div class="step-detail"><strong>China Visa:</strong> Apply for standard L (Tourist) Sticker Visa. Submit documents at the Chinese Visa Application Service Center (Delhi, Mumbai, or Kolkata) — physical passport + flight proofs + hotel bookings required.<br><br><strong>Visa fee for two:</strong> ₹11,000<br><strong>Beijing Courtyard Hotel (4 nights):</strong> ₹24,000<br><strong>Great Wall Mutianyu — entry + cable cars + toboggan (2 adults):</strong> ₹4,500<br><strong>Local Metro & Meals:</strong> ₹15,000<br><br>✅ 2026 Update: Biometric fingerprint requirements waived for short-term tourist visas — faster processing!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Bill -->
+  <div class="detail-bud reveal" style="margin-top:48px">
+    <div class="detail-bud-head">📋 Final Master Bill — Complete Trip 2 for 2 Adults</div>
+    <div class="drow">
+      <div class="dlbl">Domestic Leg — AMD → DEL → Agra → DEL (flights + trains + hotel + entry)</div>
+      <div class="damt">₹20,660</div>
+    </div>
+    <div class="drow">
+      <div class="dlbl">International Multi-City Flight Tickets (DEL→AMM→PEK→DEL)</div>
+      <div class="damt">₹1,70,000</div>
+    </div>
+    <div class="drow">
+      <div class="dlbl">Visas & Passes — Jordan eVisa + Jordan Pass (Petra waived) + China Visa</div>
+      <div class="damt">₹41,600</div>
+    </div>
+    <div class="drow">
+      <div class="dlbl">International Hotels & Transport — Jordan (car + hotels) + China (hotel + transport)</div>
+      <div class="damt">₹74,000</div>
+    </div>
+    <div class="drow">
+      <div class="dlbl">Sightseeing, Entry Tickets, Food & Local Transport (Jordan + China)</div>
+      <div class="damt">₹24,500</div>
+    </div>
+    <div class="drow dtotal">
+      <div class="dlbl">👉 Total Exact Estimate for Two Adults</div>
+      <div class="damt">₹3,30,760</div>
+    </div>
+  </div>
+
+  <!-- Trip 2 Budget Table -->
+  <div class="divider"></div>
+  <p class="sec-lbl">Trip 2 — Budget Summary Table</p>
+  <div class="btable reveal">
+    <div class="brow brow-h">
+      <div class="bcell"># &nbsp; Expense Item</div>
+      <div class="bcell">Cost for 2 Adults</div>
+      <div class="bcell">Savings Tip</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">1 &nbsp; Multi-City Flights</div>
+      <div class="bcell mono">₹1,50,000 – ₹1,80,000</div>
+      <div class="bcell tip">Use flight aggregators and book 5 months out.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">2 &nbsp; Hotels & Domes</div>
+      <div class="bcell mono">₹60,000 – ₹80,000</div>
+      <div class="bcell tip">Swap 1 night of luxury glamping with budget Hutongs.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">3 &nbsp; Sightseeing & Entry</div>
+      <div class="bcell mono">₹25,000 – ₹35,000</div>
+      <div class="bcell tip">Buy the Jordan Pass online before flying to save on Petra fees.</div>
+    </div>
+    <div class="brow">
+      <div class="bcell">4 &nbsp; Food & Transport</div>
+      <div class="bcell mono">₹35,000 – ₹50,000</div>
+      <div class="bcell tip">Rent a car in Jordan; use the cheap subway in Beijing.</div>
+    </div>
+    <div class="brow brow-t">
+      <div class="bcell">5 &nbsp; Total Estimated Cost</div>
+      <div class="bcell mono" style="color:var(--green)">₹2,70,000 – ₹3,45,000</div>
+      <div class="bcell tip" style="color:var(--green);font-weight:500">Fits perfectly within your target budget.</div>
+    </div>
+  </div>
+
+  <!-- Visa Section -->
+  <div class="divider"></div>
+  <p class="sec-lbl">Visa & Entry Logistics · 2026</p>
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,34px);font-weight:300;color:var(--white);margin-bottom:10px">Be prepared <em style="font-style:italic;color:var(--gold-l)">well before</em> departure</h3>
+  <p style="color:var(--muted);font-size:14px;font-weight:300;margin-bottom:0">Both destinations require active preparation well before your departure dates:</p>
+
+  <div class="visa-grid reveal">
+    <div class="vcard">
+      <div class="vflag">🇯🇴</div>
+      <div class="vcountry">Jordan</div>
+      <div class="vtype">eVisa · Online Pre-Approval</div>
+      <div class="vdetail">Indian passport holders can apply for a digital pre-approval eVisa online via the official portal — <strong>Hashemite Kingdom of Jordan Ministry of Interior</strong>. Ensure your passport has at least 6 months of validity.<br><br>Visa processing fee: approximately <strong>₹14,000 for two people</strong>.</div>
+      <div class="vnote">💡 Buy the Jordan Pass online via the Official Jordan Tourism Board <em>before landing</em>. It completely waives your local entrance fees to Petra. Cost for two: <strong>₹16,600 (70 JOD / ~$99 USD per pass)</strong>.</div>
+    </div>
+    <div class="vcard">
+      <div class="vflag">🇨🇳</div>
+      <div class="vcountry">China</div>
+      <div class="vtype">L Tourist Sticker Visa · In-Person Appointment</div>
+      <div class="vdetail">Apply for a standard <strong>L (Tourist) Sticker Visa</strong>. Fill out the application form on the Chinese Visa Application Service Center Portal and book an in-person appointment at a centre (<strong>Delhi, Mumbai, or Kolkata</strong>) to submit your physical passport, flight proofs, and hotel bookings.<br><br>Visa cost for two tourist sticker visas: <strong>₹11,000</strong>.</div>
+      <div class="vnote">✅ <strong>Great News for 2026:</strong> Biometric fingerprint requirements have been waived for short-term tourist visas, making processing faster!</div>
+    </div>
+  </div>
+
+</div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">12 Wonders · A Journey for Two</div>
-  <p class="footer-text">From the Taj Mahal at sunrise to the Moai sentinels of Easter Island — twelve wonders, four expeditions, one shared lifetime of memories.</p>
-  <p style="margin-top:24px;font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;letter-spacing:0.1em;">ALL COSTS ESTIMATED FOR 2 ADULTS · SEPTEMBER–OCTOBER TRAVEL RECOMMENDED</p>
+  <div class="f-logo">12 Wonders · A Journey for Two</div>
+  <p class="f-text">From the Taj Mahal at sunrise to the Moai sentinels of Easter Island — twelve wonders, four expeditions, one shared lifetime of memories. Yes, with a total budget of ₹20 Lakh, the two of you can absolutely make this dream happen.</p>
+  <p class="f-note">All costs estimated for 2 adults · September–October travel recommended · Prices subject to change</p>
 </footer>
 
 <script>
   // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('vis'), i*80);
+        obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
-  revealEls.forEach(el => observer.observe(el));
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-  // Nav background on scroll
-  const navEl = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    navEl.style.background = window.scrollY > 60
-      ? 'rgba(10,12,20,0.95)'
-      : 'rgba(10,12,20,0.7)';
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    nav.style.background = window.scrollY>60 ? 'rgba(10,12,20,.96)' : 'rgba(10,12,20,.75)';
   });
 </script>
 </body>
